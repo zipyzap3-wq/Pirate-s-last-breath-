@@ -49,15 +49,13 @@
 The nine source-part files are present and contain all 3,400 indexed text/code exports. `tools/extract_source_parts.py` and `tests/test_source_part_extractor.py` now provide a reproducible extraction path. The complete original BP/RP archives and binary assets are still not present in the repository tree. The code can be reconstructed for inspection and patch development, but a complete installable build still requires the binary assets. Do not fabricate or substitute missing assets.
 
 ## Next implementation sequence
-1. Run the source-part extractor and verify its output against the index.
-2. Apply the proposed hotbar-first patch only to the extracted development copy; run static checks and inventory edge-case tests.
+1. Run the repository validation workflow and resolve any extraction, unit-test, JSON or import failures.
+2. Apply the proposed hotbar-first patch only to the extracted development copy; validate it statically and test inventory edge cases.
 3. Restore the original binary assets and verify the reconstructed tree against the original pack inventory.
-4. Continue Haki and fruit implementation against the recovered code, adding corresponding RP assets once the original RP is restored.
-4. Reproduce and isolate the hotbar issue before changing inventory code.
-5. Implement Haki as the first complete vertical slice using existing state and event conventions.
-6. Prototype the mobile-first quick selector while retaining the old menu.
-7. Implement Gasu, Mero, Kage and the original Mythical Zoan as full BP/RP vertical slices.
-8. Add stats, discipline mastery, fighting styles and broader RPG systems.
-9. Run static audit, Creator Tools validation, package checks and target Android in-game tests.
+4. Complete the Haki vertical slice using existing player state, event and animation conventions.
+5. Prototype the mobile-first quick selector while retaining the old menu.
+6. Implement Gasu Gasu no Mi, Mero Mero no Mi, Kage Kage no Mi and the original Mythical Zoan as complete BP/RP vertical slices.
+7. Add stats, discipline mastery, fighting styles and broader RPG systems.
+8. Run Creator Tools validation, package checks and target Android in-game tests.
 
-**Status:** Research/design branch and static audit tool created. Actual gameplay implementation is blocked on missing original BP/RP archives. Static and runtime completion must be reported separately.
+**Status:** Source export recovery and source-level hotbar diagnosis are documented. Extraction, unit tests and automated static validation are now wired into a GitHub Actions workflow but have not yet been observed passing. Gameplay implementation remains incomplete; the missing binary assets prevent a complete installable build. Static and runtime completion must be reported separately.
