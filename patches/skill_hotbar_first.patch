@@ -1,0 +1,37 @@
+--- a/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js
++++ b/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js
+@@ -1,4 +1,4 @@
+-import { Player, EquipmentSlot, world, system, Entity } from "@minecraft/server";
++import { Player, EquipmentSlot, world, system, Entity, ItemStack } from "@minecraft/server";
+ import { getScoreUtility, operationScoreUtility, setScoreUtility } from "./scoreboard";
+ import { ActionFormData, ModalFormData } from "@minecraft/server-ui";
+ import { giveCommand,clearCommand, clearItemHasTag, showSubtitle } from "./function";
+@@ -8,6 +8,7 @@
+ import { getAkumanomiData } from "./akumanomi";
+ import { getStatusLevel } from "./status";
+ import { getMaxAkumaLevelAndExp, getMySkillData } from "./index/skill_item_index";
++import { findFirstEmptySkillHotbarSlot } from "./hotbar_utils";
+ 
+ /**
+  * 能力者番号を取得 (プロパティを持たない場合は0を返す)
+@@ -1278,7 +1279,21 @@
+     }
+ 
+     const giveItemId = bool ? `op_asa:${itemName}_end` : `op_asa:${itemName}`;
+-					giveCommand(player,giveItemId,1,true,"inventory");
++					const container = player.getComponent("minecraft:inventory")?.container;
++					if (!container) return false;
++
++					// Slot 8 is reserved for the Status/Haki menu.
++					const hotbarSlot = findFirstEmptySkillHotbarSlot(container);
++					if (hotbarSlot !== -1) {
++						const skillItem = new ItemStack(giveItemId,1);
++						skillItem["keepOnDeath"] = true;
++						skillItem["lockMode"] = "inventory";
++						container.setItem(hotbarSlot,skillItem);
++						return true;
++					}
++
++					// Keep the original inventory fallback when the visible hotbar is full.
++					return giveCommand(player,giveItemId,1,true,"inventory");
+ }
