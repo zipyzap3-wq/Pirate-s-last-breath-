@@ -1,0 +1,32 @@
+diff --git a/scripts/status_akumanomi.js b/scripts/status_akumanomi.js
+index 0000000..0000000 100644
+--- a/scripts/status_akumanomi.js
++++ b/scripts/status_akumanomi.js
+@@
+-import { Player, EquipmentSlot, world, system, Entity } from "@minecraft/server";
++import { Player, EquipmentSlot, world, system, Entity, ItemStack } from "@minecraft/server";
+@@
+ function giveSkillItem(player,itemName,akumaType){
+     let bool = false;
+@@
+
+     const giveItemId = bool ? `op_asa:${itemName}_end` : `op_asa:${itemName}`;
+-    giveCommand(player,giveItemId,1,true,"inventory");
++    const container = player.getComponent("minecraft:inventory")?.container;
++    if (!container) return false;
++
++    // Slots 0-8 are the hotbar. Prefer an empty hotbar slot, but never replace
++    // an item the player already has there.
++    for (let slot = 0; slot < 9; slot++) {
++        if (container.getItem(slot) === undefined) {
++            const skillItem = new ItemStack(giveItemId,1);
++            skillItem["keepOnDeath"] = true;
++            skillItem["lockMode"] = "inventory";
++            container.setItem(slot,skillItem);
++            return true;
++        }
++    }
++
++    // If the hotbar is full, preserve the original inventory fallback.
++    return giveCommand(player,giveItemId,1,true,"inventory");
+ }
