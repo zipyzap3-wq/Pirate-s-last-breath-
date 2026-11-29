@@ -13,7 +13,7 @@
 ## Work completed in this branch today
 - Created isolated branch `next-gen-expansion-research`; main was not changed.
 - Read the current project README, baseline, gameplay spec, roadmap, known-issues list, radial selector design, world progression blueprint, AI Studio brief/handoff, audit tool and packager.
-- Confirmed the GitHub text-export repository's nine `SOURCE_PART_*.txt` files are currently empty in the branch; they cannot serve as actual source code in this workspace.
+- Corrected the earlier false finding that the nine source-part files were empty. Read all nine through the GitHub Contents API and matched their 3,400 unique file headers against the 3,400 `text_exported=true` rows in `FILE_INDEX.csv`; zero duplicates and zero unindexed entries.
 - Searched Dropbox and the current Library for the original MCAddon; no matching original pack archive was found.
 - Researched the current Bedrock release line and official stable Script API changes.
 - Researched Blox Fruits Update 30 systems as high-level design references.
@@ -32,7 +32,7 @@
 - Haki design distinguishes Busoshoku hardening/flow/internal destruction, Kenbunshoku presence/threat/future sight, and Haoshoku release/clash/advanced infusion.
 
 ## Not yet completed
-- No gameplay source code has been changed in this branch.
+- No gameplay source code has yet been changed in this branch. The source chunks are now verified as recoverable text/code; a deterministic extractor and its unit tests have been added, but the extractor tests have not yet been run.
 - No Haki implementation has been integrated.
 - No radial selector has been implemented.
 - No new fruit has been integrated into the original add-on.
@@ -42,12 +42,12 @@
 - The uploaded audit tool has not yet been run against the full original BP/RP because those archives are not currently available in this workspace.
 
 ## Blocking dependency
-The current GitHub repository stores the project documentation and file index, but its nine source-part text files are empty and the original BP/RP archives are not present in the repository tree. A Dropbox and Library search did not locate the original archive. Actual code integration requires the original/clean Behavior Pack and Resource Pack files to be accessible again. Do not fabricate source or overwrite the original pack without them.
+The nine source-part files are present and contain all 3,400 indexed text/code exports. `tools/extract_source_parts.py` and `tests/test_source_part_extractor.py` now provide a reproducible extraction path. The complete original BP/RP archives and binary assets are still not present in the repository tree. The code can be reconstructed for inspection and patch development, but a complete installable build still requires the binary assets. Do not fabricate or substitute missing assets.
 
 ## Next implementation sequence
-1. Restore the actual original BP/RP source archives into the development workspace.
-2. Run the new cross-pack audit and re-run the full source inventory.
-3. Inspect Haki, fighting-style, status-menu, fruit and hotbar files directly.
+1. Run the new source-part extractor to rebuild the 3,400 text/code files into a code-only workspace.
+2. Restore the original binary assets and verify the reconstructed tree against the original pack inventory.
+3. Run the cross-pack audit and inspect Haki, fighting-style, status-menu, fruit and hotbar files directly.
 4. Reproduce and isolate the hotbar issue before changing inventory code.
 5. Implement Haki as the first complete vertical slice using existing state and event conventions.
 6. Prototype the mobile-first quick selector while retaining the old menu.
