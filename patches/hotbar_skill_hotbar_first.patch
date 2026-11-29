@@ -1,15 +1,10 @@
-diff --git a/scripts/status_akumanomi.js b/scripts/status_akumanomi.js
-index 0000000..0000000 100644
---- a/scripts/status_akumanomi.js
-+++ b/scripts/status_akumanomi.js
-@@
+diff --git a/build/source_export/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js b/build/source_export/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js
+--- a/build/source_export/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js
++++ b/build/source_export/behavior_packs/Pirate's_Breath_BP/scripts/status_akumanomi.js
+@@ -1,1 +1,1 @@
 -import { Player, EquipmentSlot, world, system, Entity } from "@minecraft/server";
 +import { Player, EquipmentSlot, world, system, Entity, ItemStack } from "@minecraft/server";
-@@
- function giveSkillItem(player,itemName,akumaType){
-     let bool = false;
-@@
-
+@@ -1280,3 +1280,19 @@
      const giveItemId = bool ? `op_asa:${itemName}_end` : `op_asa:${itemName}`;
 -    giveCommand(player,giveItemId,1,true,"inventory");
 +    const container = player.getComponent("minecraft:inventory")?.container;
