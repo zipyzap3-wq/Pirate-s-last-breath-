@@ -7,6 +7,8 @@ Expand the existing add-on into a One Piece-inspired open-world action RPG. Use 
 
 ## Project documents
 - `docs/PROJECT_BASELINE.md` — inspected pack structure, versions and source map.
+- `docs/SOURCE_EXPORT_RECOVERY_AUDIT.md` — verified 3,400-file text export and extraction instructions.
+- `docs/HOTBAR_INVESTIGATION.md` — source-backed skill-item placement diagnosis and proposed safe fix.
 - `docs/NEXT_GEN_MASTER_PLAN.md` — next-generation scope and preservation contract.
 - `docs/GAMEPLAY_SYSTEM_SPEC.md` — requested gameplay systems.
 - `docs/HAKI_PROGRESSION_AND_VISUALS.md` — Haki mechanics, mastery and visual progression.
@@ -18,6 +20,7 @@ Expand the existing add-on into a One Piece-inspired open-world action RPG. Use 
 - `docs/IMPLEMENTATION_ROADMAP.md` — staged implementation and acceptance gates.
 - `docs/AI_STUDIO_HANDOFF.md` — instructions for later Google AI Studio work.
 - `docs/TOOLS.md` — development and validation tools.
+- `tools/extract_source_parts.py` — reconstructs the code-only BP/RP workspace from the nine source chunks.
 
 ## Source-pack note
 The nine `SOURCE_PART_*.txt` files contain all 3,400 indexed text/code exports. A repository audit on 29 November 2026 found 3,400 unique headers, zero duplicates and zero unindexed entries. `tools/extract_source_parts.py` rebuilds these files into a code-only BP/RP workspace. Binary assets are indexed in `FILE_INDEX.csv` but are not embedded in the text exports; the original complete BP/RP archives are not present in this repository. The extracted workspace is not installable until those binary assets are restored. See `docs/SOURCE_EXPORT_RECOVERY_AUDIT.md`.
