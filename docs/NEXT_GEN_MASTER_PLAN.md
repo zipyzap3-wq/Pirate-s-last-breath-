@@ -64,7 +64,7 @@ Do not make every level simply increase particle count or damage. Tie visuals to
 
 ## 6. Build sequence
 
-1. Recover the exact BP/RP source archives in the current workspace; verify manifests, assets and version.
+1. Rebuild the 3,400 indexed text/code files from the verified source chunks; restore the original binary BP/RP assets; verify manifests, assets and version.
 2. Map Haki, fighting style, status menu, inventory/hotbar and runtime event paths from actual source.
 3. Confirm hotbar defect through reproduction and trace acquisition → skill unlock → item grant → inventory slot → use event → ability dispatch.
 4. Build and test a Haki vertical slice using the original state/property/event conventions.
