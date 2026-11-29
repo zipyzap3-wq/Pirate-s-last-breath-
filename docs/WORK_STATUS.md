@@ -22,6 +22,10 @@
 - Added master plan, Haki progression/visuals, stat/mastery design, research register and visual reference atlas.
 - Added `tools/expansion_contract_audit.py` to detect hidden fruit items, duplicate identifiers, missing item atlas/PNG references and unregistered item custom components.
 - Added unit tests for the cross-pack audit.
+- Added a source-part extractor and extraction tests; neither test suite has been run in this environment.
+- Traced fruit skill selection through `status_akumanomi.js`, `function.js`, `skill_item_index.js` and custom-component registration.
+- Confirmed that `giveSkillItem()` delegates to `giveCommand()`, which uses `Container.addItem()` without explicitly prioritizing hotbar slots; the ownership check scans all 36 inventory slots.
+- Added a proposed hotbar-first patch that fills only empty slots 0–8 and preserves the original inventory fallback. It is not applied to the authoritative source and has not been runtime-tested.
 
 ## Current verified findings
 - Current release index lists Bedrock 26.63 / 26.62 hotfixes above 26.60.
@@ -36,7 +40,7 @@
 - No Haki implementation has been integrated.
 - No radial selector has been implemented.
 - No new fruit has been integrated into the original add-on.
-- The hotbar symptom still has no confirmed root cause.
+- The hotbar symptom has a likely source-level explanation (skill items may be placed in main inventory when the hotbar has no free slot), but this is not yet confirmed in Minecraft.
 - Mojang Creator Tools validation has not completed.
 - No current in-game import/world-load/runtime test has been performed.
 - The uploaded audit tool has not yet been run against the full original BP/RP because those archives are not currently available in this workspace.
@@ -45,9 +49,10 @@
 The nine source-part files are present and contain all 3,400 indexed text/code exports. `tools/extract_source_parts.py` and `tests/test_source_part_extractor.py` now provide a reproducible extraction path. The complete original BP/RP archives and binary assets are still not present in the repository tree. The code can be reconstructed for inspection and patch development, but a complete installable build still requires the binary assets. Do not fabricate or substitute missing assets.
 
 ## Next implementation sequence
-1. Run the new source-part extractor to rebuild the 3,400 text/code files into a code-only workspace.
-2. Restore the original binary assets and verify the reconstructed tree against the original pack inventory.
-3. Run the cross-pack audit and inspect Haki, fighting-style, status-menu, fruit and hotbar files directly.
+1. Run the source-part extractor and verify its output against the index.
+2. Apply the proposed hotbar-first patch only to the extracted development copy; run static checks and inventory edge-case tests.
+3. Restore the original binary assets and verify the reconstructed tree against the original pack inventory.
+4. Continue Haki and fruit implementation against the recovered code, adding corresponding RP assets once the original RP is restored.
 4. Reproduce and isolate the hotbar issue before changing inventory code.
 5. Implement Haki as the first complete vertical slice using existing state and event conventions.
 6. Prototype the mobile-first quick selector while retaining the old menu.
