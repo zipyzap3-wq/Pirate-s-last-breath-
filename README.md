@@ -20,7 +20,7 @@ Expand the existing add-on into a One Piece-inspired open-world action RPG. Use 
 - `docs/TOOLS.md` — development and validation tools.
 
 ## Source-pack note
-The original installable Behavior Pack and Resource Pack are preserved separately from this text-export repository. The source export is intended to contain 3,400 text/code files across nine `SOURCE_PART_*.txt` files; binary assets are indexed in `FILE_INDEX.csv` but are not embedded in those text exports. Use the original/clean pack archives as the source of binary assets. The current GitHub copies of the nine source-part files are empty, so they cannot be used as source code until restored.
+The nine `SOURCE_PART_*.txt` files contain all 3,400 indexed text/code exports. A repository audit on 29 November 2026 found 3,400 unique headers, zero duplicates and zero unindexed entries. `tools/extract_source_parts.py` rebuilds these files into a code-only BP/RP workspace. Binary assets are indexed in `FILE_INDEX.csv` but are not embedded in the text exports; the original complete BP/RP archives are not present in this repository. The extracted workspace is not installable until those binary assets are restored. See `docs/SOURCE_EXPORT_RECOVERY_AUDIT.md`.
 
 ## Preservation rules
 Keep the existing `op_asa:` namespace, fruit identifiers, player properties, scoreboards, tags and working systems stable. Read the implementation before changing it. Do not mark work complete without static validation and target-client testing.
