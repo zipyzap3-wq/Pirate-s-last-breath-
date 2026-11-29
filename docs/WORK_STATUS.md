@@ -1,61 +1,82 @@
 # Work Status — 29 November 2026
 
-## Baseline already completed (from the prior verified workspace)
-- Recovered the original uploaded MCAddon and saved clean BP/RP packages.
-- Extracted all 4,633 BP/RP files into a normalized development workspace.
-- Confirmed BP/RP manifests and dependency UUID relationship.
-- Parsed 3,277 JSON/JSONC files successfully.
-- Scanned 80 JavaScript files; no unresolved relative imports were found.
-- Created local audit and packaging tools.
-- Built a fresh MCAddon with two nested .mcpack files at the root, plus separate BP and RP .mcpack outputs.
-- Added project baseline, gameplay spec, roadmap, known issues, tool list and Google AI Studio handoff/brief.
+## Authoritative baseline recovered
 
-## Work completed in this branch today
-- Created isolated branch `next-gen-expansion-research`; main was not changed.
-- Read the current project README, baseline, gameplay spec, roadmap, known-issues list, radial selector design, world progression blueprint, AI Studio brief/handoff, audit tool and packager.
-- Corrected the earlier false finding that the nine source-part files were empty. Read all nine through the GitHub Contents API and matched their 3,400 unique file headers against the 3,400 `text_exported=true` rows in `FILE_INDEX.csv`; zero duplicates and zero unindexed entries.
-- Searched Dropbox and the current Library for the original MCAddon; no matching original pack archive was found.
-- Researched the current Bedrock release line and official stable Script API changes.
-- Researched Blox Fruits Update 30 systems as high-level design references.
-- Researched canon Haki mechanics and separated core, advanced and rare applications.
-- Retrieved static visual references for Armament coating, Observation/Future Sight cues, Conqueror's lightning and the Blox Fruits Magnet transformation.
-- Added master plan, Haki progression/visuals, stat/mastery design, research register and visual reference atlas.
-- Added `tools/expansion_contract_audit.py` to detect hidden fruit items, duplicate identifiers, missing item atlas/PNG references and unregistered item custom components.
-- Added unit tests for the cross-pack audit.
-- Added a source-part extractor and extraction tests; neither test suite has been run in this environment.
-- Traced fruit skill selection through `status_akumanomi.js`, `function.js`, `skill_item_index.js` and custom-component registration.
-- Confirmed that `giveSkillItem()` delegates to `giveCommand()`, which uses `Container.addItem()` without explicitly prioritizing hotbar slots; the ownership check scans all 36 inventory slots.
-- Added a proposed hotbar-first patch that fills only empty slots 0–8 and preserves the original inventory fallback. It is not applied to the authoritative source and has not been runtime-tested.
+The complete repaired source was recovered from the saved project Library. The earlier claim that the original binary assets were unavailable was premature.
 
-## Current verified findings
-- Current release index lists Bedrock 26.63 / 26.62 hotfixes above 26.60.
-- Bedrock 26.60 release notes say stable `@minecraft/server 2.11.0` and `@minecraft/server-ui 2.3.0` were released.
-- The old project baseline records the original pack at engine minimum 1.21.60 with `@minecraft/server 2.8.0` and `@minecraft/server-ui 2.1.0`.
-- The previous report's 1.26.70 minimum was a separate prototype target and is not the main source-pack baseline.
-- Blox Fruits Update 30 references include Magnet, Advanced Combat, First Sea rework and Island Secrets; these are gameplay-system references, not assets/code to copy.
-- Haki design distinguishes Busoshoku hardening/flow/internal destruction, Kenbunshoku presence/threat/future sight, and Haoshoku release/clash/advanced infusion.
+- Source archive: Pirates_Breath_26_30_Repair_Source.zip
+- Combined baseline: Pirates_Breath_26_30_Repair.mcaddon
+- Baseline pack version: 76.1.2
+- BP files: 1,534
+- RP files: 3,163
+- Full source ZIP entries: 4,697
+- The MCAddon contains exactly two nested MCpack files.
+- ZIP CRC checks passed.
+- BP/RP manifest UUID dependency matches.
+- Stable Script API dependencies: @minecraft/server 2.8.0 and @minecraft/server-ui 2.1.0.
+- Target for this test build: Minecraft Bedrock 26.30 on Android.
 
-## Not yet completed
-- No gameplay source code has yet been changed in this branch. The source chunks are now verified as recoverable text/code; a deterministic extractor and its unit tests have been added, but the extractor tests have not yet been run.
-- No Haki implementation has been integrated.
-- No radial selector has been implemented.
-- No new fruit has been integrated into the original add-on.
-- The hotbar symptom has a likely source-level explanation (skill items may be placed in main inventory when the hotbar has no free slot), but this is not yet confirmed in Minecraft.
-- Mojang Creator Tools validation has not completed.
-- No current in-game import/world-load/runtime test has been performed.
-- The uploaded audit tool has not yet been run against the full original BP/RP because those archives are not currently available in this workspace.
+## Static audit of recovered 76.1.2
 
-## Blocking dependency
-The nine source-part files are present and contain all 3,400 indexed text/code exports. `tools/extract_source_parts.py` and `tests/test_source_part_extractor.py` now provide a reproducible extraction path. The complete original BP/RP archives and binary assets are still not present in the repository tree. The code can be reconstructed for inspection and patch development, but a complete installable build still requires the binary assets. Do not fabricate or substitute missing assets.
+- 1,384 BP JSON/JSONC files parsed successfully.
+- 1,916 RP JSON/JSONC files parsed successfully.
+- All 84 original JavaScript files passed Node syntax checks.
+- Zero unresolved relative imports.
+- Fruit IDs 41–44 were present in item definitions and Creative item catalog.
+- All 16 skill items were present in the skill registry and custom-component registration.
+- All fruit and skill icon PNGs were present.
+
+## Work completed in this branch
+
+- Created isolated branch next-gen-expansion-research; main remains unchanged.
+- Verified all nine GitHub source chunks: 3,400 unique text/code headers, zero duplicates and zero unindexed entries.
+- Added tools/extract_source_parts.py to reconstruct the text/code export.
+- Added tools/apply_source_overlay.py to copy reviewed modules and apply source patches.
+- Added tools/package_mcaddon.py to build separate BP/RP MCpacks, combined MCAddon and source ZIP.
+- Added source recovery, baseline, overlay and build changelog documentation.
+- Added GitHub Actions validation for Python tests, source extraction and static audit.
+- Replaced the four thin fruit prototypes with distinct ability mechanics:
+  - Gasu: lingering poison cloud, moving gas veil, piercing gas lance, oxygen-deprivation field.
+  - Mero: heart shot, charm arrow, close-range Femur kick, Mero Mero Mellow pulse.
+  - Kage: shadow bind, forward bat swarm, piercing shadow spear, stealth/afterimage.
+  - Thunderbird: electric clap, dash attack, thunder roar, timed winged combat form and electric aura.
+- Added shared fruit combat helpers for targeting, forward arcs, particles, effects, damage and knockback.
+- Fixed skill placement to prefer hotbar slots 0–7 while reserving slot 8 for the Status/Haki menu.
+- Fixed spawn/respawn restoration so an item in slot 8 is moved safely before the status item is installed. If no inventory space exists, the player's item is preserved and a message is shown.
+
+## 76.1.3 build and validation
+
+- BP: 1,536 files.
+- RP: 3,163 files.
+- Combined MCAddon contains exactly the BP and RP MCpack files.
+- Separate BP and RP MCpack outputs created.
+- Full source ZIP created.
+- 86 BP JavaScript files passed Node syntax checks.
+- Five hotbar helper unit tests passed.
+- 3,300 BP/RP JSON/JSONC files parsed successfully.
+- Zero unresolved relative imports.
+- Four fruit definitions, Creative catalog entries, 16 skill registry entries, 16 custom-component registrations and all related icon PNGs verified.
+- Overlay applied successfully and was confirmed idempotent.
+- ZIP CRC, manifest version and BP-to-RP UUID/version dependency checks passed.
+
+## Remaining work and limitations
+
+- No in-game test has been performed in Minecraft Bedrock 26.30 on Android.
+- Mojang Creator Tools validation has not been performed.
+- Fruit moves reuse existing animations, sounds and vanilla particles; bespoke per-move animation/particle assets remain future work.
+- Haki progression/visual overhaul is not yet implemented. The original Haki system and acquired states remain preserved.
+- The GTA-style radial selector is not yet implemented.
+- Stat allocation, separate mastery tracks, fighting-style expansion and wider RPG/world progression remain design-only or incomplete.
 
 ## Next implementation sequence
-1. Run the repository validation workflow and resolve any extraction, unit-test, JSON or import failures.
-2. Apply the proposed hotbar-first patch only to the extracted development copy; validate it statically and test inventory edge cases.
-3. Restore the original binary assets and verify the reconstructed tree against the original pack inventory.
-4. Complete the Haki vertical slice using existing player state, event and animation conventions.
-5. Prototype the mobile-first quick selector while retaining the old menu.
-6. Implement Gasu Gasu no Mi, Mero Mero no Mi, Kage Kage no Mi and the original Mythical Zoan as complete BP/RP vertical slices.
-7. Add stats, discipline mastery, fighting styles and broader RPG systems.
-8. Run Creator Tools validation, package checks and target Android in-game tests.
 
-**Status:** Source export recovery and source-level hotbar diagnosis are documented. Extraction, unit tests and automated static validation are now wired into a GitHub Actions workflow but have not yet been observed passing. Gameplay implementation remains incomplete; the missing binary assets prevent a complete installable build. Static and runtime completion must be reported separately.
+1. Test the 76.1.3 package in a new Bedrock 26.30 world on Android.
+2. Verify import/update behavior, Creative fruit visibility, skill placement, status slot, respawn/reconnect and full-inventory edge cases.
+3. Test each of the 16 fruit abilities against mobs and players, including cooldowns, range, target filtering and transformation cleanup.
+4. Complete the Haki vertical slice: Busoshoku/Ryuo, Kenbunshoku/Future Sight and Haoshoku/advanced coating, preserving existing saved state.
+5. Prototype the mobile-first radial selector while retaining the old status menu.
+6. Add stat allocation, mastery/build systems and fighting-style packages.
+7. Continue island/sea progression, quests, bosses, factions, inventory/equipment and travel.
+8. Run Creator Tools validation and a full final package audit.
+
+**Status:** 76.1.3 is a packaged development/test build with static validation passed. It is not runtime-certified or finished as a complete next-generation RPG. The original main branch remains untouched.
