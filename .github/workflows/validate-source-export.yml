@@ -24,11 +24,25 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run repository unit tests
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Python repository tests
         run: python -m unittest discover -s tests -v
+
+      - name: Run hotbar regression tests
+        run: node --experimental-default-type=module --test tests/hotbar_utils.test.js
 
       - name: Rebuild indexed text/code source
         run: python tools/extract_source_parts.py --source-dir . --index FILE_INDEX.csv --output build/source_export
 
+      - name: Apply reviewed implementation overlay
+        run: python tools/apply_source_overlay.py --workspace build/source_export
+
       - name: Audit recovered BP/RP JSON and script imports
         run: python tools/bedrock_audit.py --project build/source_export --report build/source-audit-report.json
+
+      - name: Check all recovered BP scripts
+        run: find "build/source_export/behavior_packs/Pirate's_Breath_BP/scripts" -name '*.js' -print0 | xargs -0 -n1 node --check
