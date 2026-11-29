@@ -1,0 +1,34 @@
+name: Validate recovered source
+
+on:
+  push:
+    branches:
+      - main
+      - next-gen-expansion-research
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  source-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run repository unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Rebuild indexed text/code source
+        run: python tools/extract_source_parts.py --source-dir . --index FILE_INDEX.csv --output build/source_export
+
+      - name: Audit recovered BP/RP JSON and script imports
+        run: python tools/bedrock_audit.py --project build/source_export --report build/source-audit-report.json
