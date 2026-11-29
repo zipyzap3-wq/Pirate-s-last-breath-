@@ -30,7 +30,7 @@ You are extending the existing Pirate's Breath Minecraft Bedrock add-on. Use its
 - Add stat allocation and separate mastery tracks only after mapping existing saved player data.
 
 ## First objectives
-1. Restore and inspect the actual original BP/RP source archives. The current GitHub source-part text exports are empty and are not a substitute for the archives.
+1. Recover the 3,400 indexed text/code files with `python tools/extract_source_parts.py --source-dir . --index FILE_INDEX.csv --output build/source_export`. The nine source chunks are verified and non-empty. The complete original BP/RP archives and binary assets are still missing; do not claim the extracted code-only workspace is installable.
 2. Find the exact cause of fruit abilities missing from the hotbar. Trace acquisition, fruit state, skill unlock, item grant, inventory slot, hotbar display, use event and ability dispatch.
 3. Preserve and improve Busoshoku, Kenbunshoku, Haoshoku, Ryuo and existing infusion states.
 4. Design a GTA V-inspired mobile-first radial quick-select with categories for fruit abilities, fighting styles, swords, guns, Haki, special abilities/movement, consumables and utility. Prototype supported UI first; do not assume a true floating overlay exists.
