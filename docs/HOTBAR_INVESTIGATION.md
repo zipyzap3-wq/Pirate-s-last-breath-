@@ -35,7 +35,7 @@ patches/hotbar_skill_hotbar_first.patch changes only giveSkillItem():
 - Preserve the existing keep-on-death and inventory-lock settings.
 - Leave general-purpose giveCommand() unchanged so unrelated systems do not change their item-placement behavior.
 
-The patch is a proposal. It has not been applied to the authoritative source or tested in Minecraft. Apply it only to the extracted development copy after source extraction, then run static checks and test:
+The patch is a proposal. It has not been applied to the authoritative source or tested in Minecraft. After source extraction, run `git apply patches/hotbar_skill_hotbar_first.patch` from the repository root to apply it only to the generated development copy at `build/source_export/behavior_packs/Pirate's_Breath_BP/`. Then run static checks and test:
 - empty hotbar;
 - partially occupied hotbar;
 - full hotbar with free main inventory;
