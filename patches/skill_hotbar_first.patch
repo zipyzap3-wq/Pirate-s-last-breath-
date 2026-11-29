@@ -14,7 +14,7 @@
  
  /**
   * 能力者番号を取得 (プロパティを持たない場合は0を返す)
-@@ -1278,3 +1279,17 @@
+@@ -1278,7 +1279,21 @@
      }
  
      const giveItemId = bool ? `op_asa:${itemName}_end` : `op_asa:${itemName}`;
@@ -35,3 +35,5 @@
 +    // Keep the original inventory fallback when the visible hotbar is full.
 +    return giveCommand(player,giveItemId,1,true,"inventory");
  }
+ 
+ // -----------------------------------------------------
