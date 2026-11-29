@@ -1,0 +1,42 @@
+--- a/behavior_packs/Pirate's_Breath_BP/scripts/main.js
++++ b/behavior_packs/Pirate's_Breath_BP/scripts/main.js
+@@ -21,6 +21,7 @@
+ import { getGeppouCount, getGeppouCountMax } from "./rokushiki";
+ import { kaizoku_neo_respawn_start } from "./entities/kaizoku_neo";
+ import { hotbar_8 } from "./items";
++import { findFirstEmptyInventorySlot } from "./hotbar_utils";
+ 
+ 
+ 
+@@ -135,11 +136,26 @@
+ 		try {
+ 			const inventory = player.getComponent("minecraft:inventory")?.container;
+ 			const current = inventory?.getItem(8);
+-			if (!current || !current.typeId.startsWith("op_asa:hotbar_8_")) {
+-				const hasK = player.getProperty("op_asa:k_haki") === true;
+-				const hasH = (player.getProperty("op_asa:h_haki") ?? 0) !== 0;
+-				const statusItem = hasK && hasH ? "hotbar_8_status_all" : hasH ? "hotbar_8_status_h" : hasK ? "hotbar_8_status_k" : "hotbar_8_status";
+-				setItemInInventory(player, 8, `op_asa:${statusItem}`, 1, true, "slot");
++			if (!current || current.typeId.startsWith("op_asa:hotbar_8_")) {
++				if (!current) {
++					const hasK = player.getProperty("op_asa:k_haki") === true;
++					const hasH = (player.getProperty("op_asa:h_haki") ?? 0) !== 0;
++					const statusItem = hasK && hasH ? "hotbar_8_status_all" : hasH ? "hotbar_8_status_h" : hasK ? "hotbar_8_status_k" : "hotbar_8_status";
++					setItemInInventory(player, 8, `op_asa:${statusItem}`, 1, true, "slot");
++				}
++			} else {
++				// Never overwrite a real item that was left in the reserved slot.
++				const freeSlot = findFirstEmptyInventorySlot(inventory, 8, 36);
++				if (freeSlot !== -1) {
++					inventory.setItem(freeSlot, current);
++					inventory.setItem(8, undefined);
++					const hasK = player.getProperty("op_asa:k_haki") === true;
++					const hasH = (player.getProperty("op_asa:h_haki") ?? 0) !== 0;
++					const statusItem = hasK && hasH ? "hotbar_8_status_all" : hasH ? "hotbar_8_status_h" : hasK ? "hotbar_8_status_k" : "hotbar_8_status";
++					setItemInInventory(player, 8, `op_asa:${statusItem}`, 1, true, "slot");
++				} else {
++					player.sendMessage("§eFree one inventory slot to restore the Status/Haki menu. No item was removed.");
++				}
+ 			}
+ 		} catch {}
+ 	}, 5);
