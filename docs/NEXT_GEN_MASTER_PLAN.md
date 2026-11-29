@@ -1,6 +1,6 @@
 # Pirate's Breath — Next-Generation Expansion Master Plan
 
-**Status:** Working implementation specification — not gameplay-tested  
+**Status:** Working implementation specification; 76.1.3 static-test build exists, runtime test pending  
 **Working branch:** `next-gen-expansion-research`  
 **Source of truth:** The original Pirate's Breath BP/RP package. This branch is an isolated planning/work branch; `main` and the original add-on remain untouched.
 
@@ -22,9 +22,9 @@ Build the next generation as a faithful extension of the existing Pirate's Breat
 
 ## 3. Target release
 
-As of 2026-11-29, the latest official Bedrock release evidence located is 26.63, following the 26.60 release. The 26.60 release notes state that `@minecraft/server 2.11.0` and `@minecraft/server-ui 2.3.0` became stable. Use the latest stable API set supported by the actual target client, not preview/beta modules by default.
+**Current compatibility target:** Minecraft Bedrock 26.30 on Android. The recovered 76.1.2 source pack declares stable Script API dependencies `@minecraft/server 2.8.0` and `@minecraft/server-ui 2.1.0`; the 76.1.3 development build preserves those dependencies and the original pack UUIDs.
 
-**Target decision for implementation:** build against current stable Bedrock 26.63 / engine 1.26.60-compatible content and stable API versions, then test on the user's Android client. A legacy 26.30-compatible build is a separate compatibility target and must not be claimed unless the same feature set is verified against its older API surface. If the user's installed client is still 26.30, update it before testing the primary build or request a dedicated legacy build.
+Newer Bedrock releases and stable API versions exist, but they are not silently substituted into this compatibility build. A newer API migration is a separate task requiring its own compatibility branch and tests.
 
 ## 4. Feature pillars
 
@@ -64,15 +64,13 @@ Do not make every level simply increase particle count or damage. Tie visuals to
 
 ## 6. Build sequence
 
-1. Rebuild the 3,400 indexed text/code files from the verified source chunks; restore the original binary BP/RP assets; verify manifests, assets and version.
-2. Map Haki, fighting style, status menu, inventory/hotbar and runtime event paths from actual source.
-3. Confirm hotbar defect through reproduction and trace acquisition → skill unlock → item grant → inventory slot → use event → ability dispatch.
-4. Build and test a Haki vertical slice using the original state/property/event conventions.
-5. Prototype the new quick-select while old menu remains available.
-6. Build Gasu as the first full fruit vertical slice; then Mero, Kage and the original Zoan.
-7. Expand fighting styles, stat allocation, mastery, equipment and RPG systems.
-8. Add world progression, quests, bosses and island routes.
-9. Run full audits, Creator Tools validation, packaging and Android in-game testing.
+1. Preserve the recovered 76.1.2 full BP/RP source and 76.1.3 development overlay.
+2. Runtime-test the 76.1.3 hotbar/status-slot fixes and all 16 fruit abilities on Bedrock 26.30 Android.
+3. Build and test a Haki vertical slice using the original state/property/event conventions.
+4. Prototype the new quick-select while the old menu remains available.
+5. Expand fighting styles, stat allocation, mastery, equipment and RPG systems.
+6. Add world progression, quests, bosses and island routes.
+7. Run full audits, Creator Tools validation, packaging and Android in-game testing.
 
 ## 7. Evidence and completion labels
 
@@ -86,3 +84,10 @@ Use these labels in every report:
 - **BLOCKED:** requires missing source, asset, client test or author decision.
 
 A file being present in GitHub is not proof that it is integrated. A successful static audit is not proof of gameplay functionality.
+
+
+## 8. Current implementation checkpoint
+
+The complete 76.1.2 source was recovered from the saved project Library: 1,534 BP files, 3,163 RP files, and 4,697 total source files. The 76.1.3 development overlay expands Gasu, Mero, Kage and Thunderbird with distinct combat mechanics and adds safe hotbar/status-slot behavior. Static validation passed; target-client runtime testing is still required.
+
+Haki overhaul, radial selector, stat allocation/mastery, fighting-style expansion and broader RPG/world progression remain the next major workstreams.
