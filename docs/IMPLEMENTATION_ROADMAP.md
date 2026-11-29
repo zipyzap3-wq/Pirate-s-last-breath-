@@ -1,7 +1,7 @@
 # Implementation Roadmap — Next Generation
 
 1. **Baseline and preservation — prior work complete:** extract/map BP/RP; preserve IDs/UUIDs; establish audit and packaging workflow.
-2. **Restore source and lock compatibility — current blocker:** recover original BP/RP archives; verify exact manifest/API and asset baseline. Primary target is current Bedrock 26.63 using stable APIs supported by the client. A 26.30 legacy build is a separate compatibility target and must be tested independently.
+2. **Recover source and lock compatibility — text/code recovered, binary assets still blocked:** extract the 3,400 indexed text/code files with `tools/extract_source_parts.py`; restore the original non-text BP/RP assets; verify exact manifests/API and asset baseline. Primary target is current Bedrock 26.63 using stable APIs supported by the client. A 26.30 legacy build is a separate compatibility target and must be tested independently.
 3. **Hotbar/runtime diagnosis:** trace `status_akumanomi.js`, `index/skill_item_index.js`, `items.js`, `customComp/customComp_item.js`, `sneak.js` and inventory helpers. Reproduce empty/full inventory, respawn, reconnect, fruit switching and awakening before editing.
 4. **Haki vertical slice:** preserve current Haki properties/items/menus; implement mastery-aware Busoshoku, Kenbunshoku and Haoshoku progression with distinct effects, costs, cooldowns, counterplay and mobile particle budgets.
 5. **Radial selector:** inventory every current status-menu action. Prototype mobile-friendly supported UI. Investigate a true overlay only after checking target-client support. Keep old menu until feature parity.
