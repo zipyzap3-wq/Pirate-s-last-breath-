@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""Create .mcpack files and a correctly nested .mcaddon."""
+"""Package extracted Minecraft Bedrock packs into .mcpack and .mcaddon files.
+
+Usage: python tools/package_addon.py --project PATH --output build
+Expects exactly one extracted pack with manifest.json under each of
+PATH/behavior_packs/ and PATH/resource_packs/. Creates separate pack archives
+and a combined MCAddon with the two .mcpack files at its root. This script does
+not validate gameplay or replace an in-game import/world-load test.
+"""
 import argparse,zipfile
 from pathlib import Path
 
