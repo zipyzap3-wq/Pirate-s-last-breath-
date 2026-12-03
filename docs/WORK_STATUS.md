@@ -39,3 +39,10 @@
 
 ## Current setup branch
 Documentation and issue setup is staged on `docs/ai-project-setup`. No gameplay files have been changed by this setup.
+
+## GitHub issue tracking
+- [Issue #1 — Diagnose and fix fruit abilities not appearing in hotbar](https://github.com/zipyzap3-wq/Pirate-s-last-breath-/issues/1) — labeled `bug` and `help wanted`.
+- [Issue #2 — Implement Gasu Gasu no Mi as complete vertical slice](https://github.com/zipyzap3-wq/Pirate-s-last-breath-/issues/2).
+- [Issue #3 — Research and prototype radial ability selector](https://github.com/zipyzap3-wq/Pirate-s-last-breath-/issues/3).
+- [Issue #4 — Implement Mero Mero no Mi](https://github.com/zipyzap3-wq/Pirate-s-last-breath-/issues/4).
+- [Issue #5 — Implement Kage Kage no Mi](https://github.com/zipyzap3-wq/Pirate-s-last-breath-/issues/5).
