@@ -2,6 +2,21 @@
 
 This repository contains the exported source and project references for the Pirate's Breath Minecraft Bedrock add-on.
 
+## For AI Assistants
+
+1. Read `AGENTS.md` first before doing anything.
+2. Follow the required reading order and current priority list in `AGENTS.md`.
+3. Do not start coding new features until the hotbar / fruit skill visibility issue is understood.
+
+This is a **Minecraft Bedrock Edition** project, not a Java Edition mod. The main project references are:
+- [Project baseline](docs/PROJECT_BASELINE.md)
+- [Gameplay system specification](docs/GAMEPLAY_SYSTEM_SPEC.md)
+- [Implementation roadmap](docs/IMPLEMENTATION_ROADMAP.md)
+- [Known issues and investigation queue](docs/KNOWN_ISSUES.md)
+- [Work status](docs/WORK_STATUS.md)
+- [Current task checklist](docs/CURRENT_TASKS.md)
+
+
 ## Project direction
 Expand the existing add-on into a One Piece-inspired open-world action RPG. Blox Fruits is a broad gameplay reference for exploration, island progression, quests, bosses, fruit mastery and combat loops; do not copy its code or proprietary assets.
 
