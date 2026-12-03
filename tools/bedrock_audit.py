@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""Static Bedrock pack audit; Python standard library only."""
+"""Static Minecraft Bedrock pack audit (Python standard library only).
+
+Usage: python tools/bedrock_audit.py --project PATH
+Expects extracted packs under PATH/behavior_packs/ and PATH/resource_packs/.
+Checks pack JSON/JSONC, relative script imports, and declared BP/RP dependencies.
+Writes a JSON report (build/audit-report.json by default); it does not run Minecraft
+or prove in-game compatibility. The repository text-export files are not valid inputs
+until the original clean packs have been extracted into the expected directory layout.
+"""
 import argparse,json,re,sys
 from pathlib import Path
 
